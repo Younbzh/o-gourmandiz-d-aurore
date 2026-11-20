@@ -134,9 +134,10 @@ export default function Evenements() {
               <h2 className="font-display text-3xl md:text-4xl font-bold text-[#1A130C] italic mb-5 leading-tight">
                 {item.name}
               </h2>
-              <p className="text-gray-500 leading-relaxed mb-8 max-w-sm">
+              <p className="text-gray-500 leading-relaxed mb-6 max-w-sm">
                 {item.description}
               </p>
+              <p className="font-semibold text-[#1A130C] mb-8">{item.prix}</p>
               <ul className="space-y-3 mb-10">
                 {item.features.map((feature, j) => (
                   <li key={j} className="flex items-center gap-3 text-sm text-gray-600">

@@ -159,7 +159,8 @@ export const siteConfig = {
     list: [
       {
         name: "Pièce montée à la française",
-        description: "Vos créations préférées de la carte — fraisiers, tartes, pavlovas… — montées en pièce d'exception, décorées de fleurs (comestibles ou non), de rubans ou d'éléments personnalisés. À partir de 5€ la part, selon les options.",
+        description: "Vos créations préférées de la carte — fraisiers, tartes, pavlovas… — montées en pièce d'exception, décorées de fleurs (comestibles ou non), de rubans ou d'éléments personnalisés.",
+        prix: "À partir de 5 € la part, selon les options",
         features: ["Créations à la carte", "Fleurs comestibles ou non", "Rubans & topper personnalisé"],
         icon: "Star",
         photos: ["/10755.jpg", "/8493.jpg", "/7739.jpg", "/IMG-20260711-WA0000.jpg", "/6431.jpg", "/gateau-mariage.jpeg"]
@@ -167,6 +168,7 @@ export const siteConfig = {
       {
         name: "Pyramide de macarons",
         description: "Des dizaines de macarons assemblés en pyramide, à vos couleurs et dans les saveurs de la carte de saison. Un centre de table gourmand qui impressionne — et qui se déguste.",
+        prix: "À partir de 1,50 € le macaron",
         features: ["Macarons à vos couleurs", "Parfums de saison", "Fleurs & topper"],
         icon: "Sparkles",
         photos: ["/pyramide-macarons-fleurs.jpg", "/8484.jpg", "/6448.jpg", "/IMG-20260711-WA0001.jpg", "/6386.jpg", "/6389.jpg"]
@@ -174,6 +176,7 @@ export const siteConfig = {
       {
         name: "Biscuits personnalisés",
         description: "Sablés décorés et personnalisés — prénom, date, motif, illustration sur feuille de sucre. Toujours emballés individuellement. Un souvenir gourmand pour chacun de vos invités.",
+        prix: "À partir de 1,20 € le biscuit",
         features: ["Prénom, date, motif", "Toujours emballés individuellement", "Min. 20 pièces par parfum"],
         icon: "Cookie",
         photos: ["/sables-personnalises.jpeg", "/10574.jpg", "/IMG-20260711-WA0018.jpg", "/IMG-20260711-WA0022.jpg", "/IMG-20260711-WA0025.jpg"]
@@ -181,6 +184,7 @@ export const siteConfig = {
       {
         name: "Meringues personnalisées",
         description: "Meringues croustillantes aux couleurs et parfums de votre événement, toujours emballées individuellement. Parfait en buffet ou en cadeau pour vos invités. Sans gluten et sans fruits à coque.",
+        prix: "À partir de 2,50 € la meringue",
         features: ["Couleurs personnalisées", "Emballage individuel", "Sans gluten"],
         icon: "Sparkles",
         photos: ["/7738.jpg", "/10495.jpg", "/10498.jpg"]
