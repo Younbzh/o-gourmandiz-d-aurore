@@ -9,6 +9,7 @@ import {
   getCarteEnAvance,
   carteFetes,
   calendrierAvent,
+  calendrierAventVisible,
   carteFetesVisible,
   type Product,
 } from '../data/products';
@@ -193,7 +194,7 @@ export default function Carte() {
                   Vous pouvez les découvrir dès maintenant pour préparer vos commandes.
                 </p>
               )}
-              {tab === 'fetes' && <Calendrier />}
+              {tab === 'fetes' && calendrierAventVisible() && <Calendrier />}
               {tab === 'fetes' && (
                 <h2 className="font-display font-bold italic text-[#1A130C] text-3xl text-center mb-8">La carte des Fêtes</h2>
               )}

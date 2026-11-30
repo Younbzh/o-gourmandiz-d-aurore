@@ -370,6 +370,15 @@ export function carteFetesVisible(date: Date = new Date()): boolean {
   return date < new Date(2027, 0, 1);
 }
 
+/*
+  Le calendrier se vend jusqu'à la veille du 1er décembre : une fois les cases
+  ouvertes, il n'a plus rien à faire sur la carte. Aurore l'a fait retirer le
+  30 novembre 2026. Pour le ressortir l'an prochain, avancer la date d'un an.
+*/
+export function calendrierAventVisible(date: Date = new Date()): boolean {
+  return carteFetesVisible(date) && date < new Date(2026, 10, 30);
+}
+
 export const saisonProduits: Partial<Record<Season, Product[]>> = {
   summer: [
     {
@@ -575,7 +584,9 @@ export function getCarteEnAvance(): { saison: Season; produits: Product[] } | nu
 /** Tous les produits publiés, toutes saisons confondues (pour la page produit). */
 export function getAllProducts(): Product[] {
   const seasonal = Object.values(saisonsPubliees()).flat().filter(Boolean) as Product[];
-  const fetes = carteFetesVisible() ? [calendrierAvent, ...carteFetes] : [];
+  const fetes = carteFetesVisible()
+    ? [...(calendrierAventVisible() ? [calendrierAvent] : []), ...carteFetes]
+    : [];
   return [...incontournables, ...seasonal, ...fetes];
 }
 
