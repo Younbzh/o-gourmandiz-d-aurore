@@ -73,7 +73,8 @@ export const incontournables: Product[] = [
       '/IMG-20260711-WA0033.jpg',
       '/7533.jpg',
       '/6392.jpg',
-      '/IMG-20260711-WA0015.jpg',
+      '/12370.jpg',
+      '/12371.jpg',
     ],
     composition: [
       'Pâte sucrée amande',
@@ -363,11 +364,11 @@ export const modalitesFetes = {
 };
 
 /*
-  L'onglet disparaît de lui-même le 1er janvier : une carte de Noël encore
-  affichée en janvier dirait que le site n'est plus tenu.
+  L'onglet disparaît de lui-même le 28 décembre, quand les galettes prennent
+  la place des bûches (demande d'Aurore du 19 décembre 2026).
 */
 export function carteFetesVisible(date: Date = new Date()): boolean {
-  return date < new Date(2027, 0, 1);
+  return date < new Date(2026, 11, 28);
 }
 
 /*
@@ -377,6 +378,134 @@ export function carteFetesVisible(date: Date = new Date()): boolean {
 */
 export function calendrierAventVisible(date: Date = new Date()): boolean {
   return carteFetesVisible(date) && date < new Date(2026, 10, 30);
+}
+
+/*
+  Les galettes, envoyées par Aurore le 19 décembre 2026. Elles prennent la place
+  de la carte des Fêtes le 28 décembre. La photo des fèves ferme chaque carrousel.
+*/
+export const galettes: Product[] = [
+  {
+    id: 'galette-des-rois',
+    name: 'Galette des rois',
+    photos: ['/12337.jpg', '/12328.jpg', '/12327.jpg'],
+    composition: [
+      'Pâte sablée',
+      'Frangipane',
+    ],
+    prix: [
+      { format: '4 personnes', prix: '14,50 €' },
+      { format: '6 personnes', prix: '21,50 €' },
+      { format: '8 personnes', prix: '28,50 €' },
+      { format: '10 personnes', prix: '35,50 €' },
+    ],
+    allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande)'],
+  },
+  {
+    id: 'galette-des-rois-chocolat',
+    name: 'Galette des rois chocolat',
+    photos: ['/12340.jpg', '/12326.jpg', '/12327.jpg'],
+    composition: [
+      'Pâte sablée',
+      'Frangipane',
+      'Ganache chocolat noir',
+    ],
+    prix: [
+      { format: '4 personnes', prix: '14,50 €' },
+      { format: '6 personnes', prix: '21,50 €' },
+      { format: '8 personnes', prix: '28,50 €' },
+      { format: '10 personnes', prix: '35,50 €' },
+    ],
+    allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande)'],
+  },
+];
+
+/** Du 28 décembre au 31 janvier. Pour l'an prochain, avancer les deux dates. */
+export function galettesVisibles(date: Date = new Date()): boolean {
+  return date >= new Date(2026, 11, 28) && date < new Date(2027, 1, 1);
+}
+
+/** À la carte d'automne, et gardée par Aurore pour l'hiver. */
+const tartePommeSpeculoos: Product = {
+  id: 'tarte-pomme-speculoos',
+  name: 'Tarte Pomme Spéculoos',
+  photos: ['/8470.jpg'],
+  composition: [
+    'Pâte sucrée amande',
+    'Croustillant spéculoos',
+    'Compote et brunoise de pomme',
+    'Ganache montée spéculoos',
+  ],
+  prix: [
+    { format: '4 personnes', prix: '20 €' },
+    { format: '6 personnes', prix: '29 €' },
+    { format: '8 personnes', prix: '38 €' },
+    { format: '10 personnes', prix: '46 €' },
+  ],
+  allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande)', 'Soja (spéculoos)'],
+  note: 'Option sans fruits à coque sur demande.',
+};
+
+/** La carte d'hiver, en ligne à partir du 9 janvier 2027. */
+const carteHiver: Product[] = [
+  {
+    id: 'tarte-vanille-praline',
+    name: 'Tarte Vanille Praliné',
+    photos: ['/12360.jpg'],
+    composition: [
+      'Pâte sucrée amande',
+      'Biscuit madeleine',
+      'Crémeux praliné',
+      'Ganache montée vanille',
+    ],
+    prix: [
+      { format: '4 personnes', prix: '22 €' },
+      { format: '6 personnes', prix: '32 €' },
+      { format: '8 personnes', prix: '42 €' },
+      { format: '10 personnes', prix: '52 €' },
+    ],
+    allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande, noisette)'],
+  },
+  {
+    id: 'cookie-a-partager',
+    name: 'Cookie à partager',
+    photos: ['/12367.jpg'],
+    composition: [
+      'Pâte à cookie chocolat noir, chocolat au lait, noisettes, amandes',
+      'Praliné, pâte à tartiner',
+      'Amandes et noisettes caramélisées',
+    ],
+    prix: [
+      { format: '4 personnes', prix: '22 €' },
+      { format: '6 personnes', prix: '32 €' },
+      { format: '8 personnes', prix: '42 €' },
+      { format: '10 personnes', prix: '52 €' },
+    ],
+    allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande, noisette)'],
+  },
+  {
+    id: 'tarte-chocolat-passion',
+    name: 'Tarte Chocolat Passion',
+    photos: ['/12358.jpg', '/12359.jpg'],
+    composition: [
+      'Pâte sucrée amande',
+      'Crème amande',
+      'Crémeux passion, fruits de la passion',
+      'Ganache montée chocolat au lait',
+    ],
+    prix: [
+      { format: '4 personnes', prix: '20 €' },
+      { format: '6 personnes', prix: '29 €' },
+      { format: '8 personnes', prix: '38 €' },
+      { format: '10 personnes', prix: '46 €' },
+    ],
+    allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande)'],
+  },
+  tartePommeSpeculoos,
+];
+
+function carteHiverVisible(date: Date = new Date()): boolean {
+  return date >= new Date(2027, 0, 9);
 }
 
 export const saisonProduits: Partial<Record<Season, Product[]>> = {
@@ -489,25 +618,7 @@ export const saisonProduits: Partial<Record<Season, Product[]>> = {
       allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande)'],
       note: 'Option sans fruits à coque sur demande.',
     },
-    {
-      id: 'tarte-pomme-speculoos',
-      name: 'Tarte Pomme Spéculoos',
-      photos: ['/8470.jpg'],
-      composition: [
-        'Pâte sucrée amande',
-        'Croustillant spéculoos',
-        'Compote et brunoise de pomme',
-        'Ganache montée spéculoos',
-      ],
-      prix: [
-        { format: '4 personnes', prix: '20 €' },
-        { format: '6 personnes', prix: '29 €' },
-        { format: '8 personnes', prix: '38 €' },
-        { format: '10 personnes', prix: '46 €' },
-      ],
-      allergenes: ['Gluten', 'Œufs', 'Lait', 'Fruits à coque (amande)', 'Soja (spéculoos)'],
-      note: 'Option sans fruits à coque sur demande.',
-    },
+    tartePommeSpeculoos,
     {
       id: 'tarte-poire-pecan',
       name: 'Tarte Poire Pécan',
@@ -561,8 +672,9 @@ export const carteAutomnePubliee = true;
 
 /** Les saisons réellement visibles par les visiteurs. */
 function saisonsPubliees(): Partial<Record<Season, Product[]>> {
-  if (carteAutomnePubliee) return saisonProduits;
-  const { autumn, ...publiees } = saisonProduits;
+  const toutes = carteHiverVisible() ? { ...saisonProduits, winter: carteHiver } : saisonProduits;
+  if (carteAutomnePubliee) return toutes;
+  const { autumn, ...publiees } = toutes;
   void autumn;
   return publiees;
 }
@@ -587,7 +699,7 @@ export function getAllProducts(): Product[] {
   const fetes = carteFetesVisible()
     ? [...(calendrierAventVisible() ? [calendrierAvent] : []), ...carteFetes]
     : [];
-  return [...incontournables, ...seasonal, ...fetes];
+  return [...incontournables, ...seasonal, ...fetes, ...(galettesVisibles() ? galettes : [])];
 }
 
 export function getProductById(id: string): Product | undefined {

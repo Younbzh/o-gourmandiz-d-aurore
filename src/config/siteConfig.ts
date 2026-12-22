@@ -1,3 +1,6 @@
+/** Le nombre d'avis Google, à mettre à jour ici seulement. */
+const nombreAvis = 92;
+
 export const siteConfig = {
   businessName: "Ô Gourmandiz d'Aurore",
   tagline: "Pâtisseries artisanales sur commande · Laboratoire privé",
@@ -295,8 +298,8 @@ export const siteConfig = {
 
   reviews: {
     title: "Ce que disent mes clients",
-    count: 81,
-    note: "5 / 5 · 81 avis Google",
+    count: nombreAvis,
+    note: `5 / 5 · ${nombreAvis} avis Google`,
     googleUrl: "https://www.google.com/search?q=Ô+Gourmandiz+d%27Aurore+La+Motte&ludocid=",
     list: [
       {
@@ -336,7 +339,7 @@ export const siteConfig = {
         occasion: "Tarte"
       }
     ],
-    googleCta: "Voir les 81 avis sur Google"
+    googleCta: `Voir les ${nombreAvis} avis sur Google`
   },
 
   finalCTA: {

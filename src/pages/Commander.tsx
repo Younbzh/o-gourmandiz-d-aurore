@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Check, Phone, MessageCircle } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { lienWhatsApp } from '../utils/whatsapp';
-import { calendrierAventVisible, carteFetesVisible } from '../data/products';
+import { calendrierAventVisible, carteFetesVisible, galettesVisibles } from '../data/products';
 
 type Occasion = 'Anniversaire' | 'Mariage / Fiançailles' | 'Baptême / Naissance' | 'Événement professionnel' | 'Autre';
-type Creation = 'Bûche / carte des Fêtes' | 'Calendrier de l\'Avent' | 'Number cake' | 'Tarte de saison' | 'Macarons' | 'Mignardises' | 'Biscuits personnalisés' | 'Pièce montée à la française' | 'Pyramide de macarons' | 'Je ne sais pas encore';
+type Creation = 'Bûche / carte des Fêtes' | 'Galette des rois' | 'Calendrier de l\'Avent' | 'Number cake' | 'Tarte de saison' | 'Macarons' | 'Mignardises' | 'Biscuits personnalisés' | 'Pièce montée à la française' | 'Pyramide de macarons' | 'Je ne sais pas encore';
 
 interface FormData {
   occasion: Occasion | '';
@@ -26,13 +26,15 @@ const occasions: Occasion[] = [
   'Autre',
 ];
 
-// Les choix de Noël passent en tête : le calendrier jusqu'au 30 novembre, la bûche jusqu'au 31 décembre.
+// Les choix de Noël passent en tête : le calendrier jusqu'au 30 novembre, la bûche jusqu'au 27 décembre, puis la galette.
 const creationsFetes: { label: Creation; photo: string }[] = carteFetesVisible()
   ? [
       { label: 'Bûche / carte des Fêtes', photo: '/10529.jpg' },
       ...(calendrierAventVisible() ? [{ label: 'Calendrier de l\'Avent' as Creation, photo: '/10375.jpg' }] : []),
     ]
-  : [];
+  : galettesVisibles()
+    ? [{ label: 'Galette des rois', photo: '/12337.jpg' }]
+    : [];
 
 const creations: { label: Creation; photo: string }[] = [
   ...creationsFetes,

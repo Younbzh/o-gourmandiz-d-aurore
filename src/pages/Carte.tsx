@@ -11,6 +11,8 @@ import {
   calendrierAvent,
   calendrierAventVisible,
   carteFetesVisible,
+  galettes,
+  galettesVisibles,
   type Product,
 } from '../data/products';
 
@@ -89,7 +91,7 @@ function Calendrier() {
   );
 }
 
-type Onglet = 'incontournables' | 'fetes' | 'saison' | 'avance';
+type Onglet = 'incontournables' | 'fetes' | 'galettes' | 'saison' | 'avance';
 
 export default function Carte() {
   const navigate = useNavigate();
@@ -106,6 +108,7 @@ export default function Carte() {
   const enAvance = getCarteEnAvance();
 
   const fetes = carteFetesVisible();
+  const rois = galettesVisibles();
 
   const cat = searchParams.get('cat');
   const initialTab: Onglet =
@@ -115,7 +118,9 @@ export default function Carte() {
         ? 'avance'
         : cat === 'fetes' && fetes
           ? 'fetes'
-          : 'incontournables';
+          : cat === 'galettes' && rois
+            ? 'galettes'
+            : 'incontournables';
   const [tab, setTab] = useState<Onglet>(initialTab);
 
   const produitsSaison = getCurrentSeasonProducts();
@@ -123,6 +128,7 @@ export default function Carte() {
   const onglets: { id: Onglet; libelle: string }[] = [
     { id: 'incontournables', libelle: 'Incontournables' },
     ...(fetes ? [{ id: 'fetes' as const, libelle: 'Carte des Fêtes' }] : []),
+    ...(rois ? [{ id: 'galettes' as const, libelle: 'Galettes des rois' }] : []),
     { id: 'saison', libelle: `Carte de saison · ${seasonName[season]}` },
     ...(enAvance ? [{ id: 'avance' as const, libelle: `${seasonName[enAvance.saison]} · bientôt` }] : []),
   ];
@@ -137,9 +143,11 @@ export default function Carte() {
       ? incontournables
       : tab === 'fetes'
         ? carteFetes
-        : tab === 'avance'
-          ? (enAvance?.produits ?? [])
-          : produitsSaison;
+        : tab === 'galettes'
+          ? galettes
+          : tab === 'avance'
+            ? (enAvance?.produits ?? [])
+            : produitsSaison;
 
   return (
     <>
@@ -177,7 +185,7 @@ export default function Carte() {
         <div className="max-w-6xl mx-auto px-5 lg:px-8">
           {products.length === 0 ? (
             <div className="text-center py-24">
-              <p className="text-gray-400 mb-2">La carte de {seasonName[season].toLowerCase()} arrive bientôt.</p>
+              <p className="text-gray-400 mb-2">La nouvelle carte de saison arrive bientôt.</p>
               <p className="text-gray-400 text-sm mb-8">Contactez-moi pour connaître les créations du moment.</p>
               <button
                 onClick={() => navigate('/commander')}

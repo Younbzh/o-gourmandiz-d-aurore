@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { getSeason, type Season } from '../utils/season';
-import { carteFetesVisible } from '../data/products';
+import { carteFetesVisible, galettesVisibles } from '../data/products';
 
 const visualLinks = [
   {
@@ -62,6 +62,12 @@ export default function Home() {
   const navigate = useNavigate();
   const season = getSeason();
   const hero = seasonHero[season];
+  // Le bouton suit la carte du moment : les Fêtes, puis les galettes dès le 28 décembre.
+  const carteDuMoment = carteFetesVisible()
+    ? { lien: '/carte?cat=fetes', texte: 'Je découvre la carte des Fêtes' }
+    : galettesVisibles()
+      ? { lien: '/carte?cat=galettes', texte: 'Je découvre les galettes' }
+      : { lien: '/carte', texte: 'Je découvre la carte' };
 
   /*
     La photo d'accueil, mise en mouvement.
@@ -136,12 +142,11 @@ export default function Home() {
             Pâtisseries de saison,<br />entièrement sur commande.
           </p>
           <div className="flex flex-wrap gap-4">
-            {/* Jusqu'au 31 décembre, le bouton mène droit à la carte des Fêtes. */}
             <button
-              onClick={() => navigate(carteFetesVisible() ? '/carte?cat=fetes' : '/carte')}
+              onClick={() => navigate(carteDuMoment.lien)}
               className="bg-white text-[#1A130C] px-8 py-4 rounded-full font-semibold hover:bg-[#F3EBE1] transition-colors"
             >
-              {carteFetesVisible() ? 'Je découvre la carte des Fêtes' : 'Je découvre la carte'}
+              {carteDuMoment.texte}
             </button>
             <button
               onClick={() => navigate('/commander')}
